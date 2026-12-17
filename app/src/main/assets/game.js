@@ -230,9 +230,36 @@ function clearMove(e){if(movePointer===null||(e&&e.pointerId!==movePointer))retu
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>movePad.addEventListener(ev,clearMove));
 const jumpBtn=$('jumpBtn');
 function beginJump(e){
- if(e){e.preventDefault();if(e.pointerId!==undefined){try{jumpBtn.setPointerCapture(e.pointerId)}catch(_){}}}
+ if(e) e.preventDefault();
  if(state!=='game'||!player||player.dead)return;
- keys.jump=true;keys.jumpPressed=true;player.jumpBuffer=18;
+
+ // PULO DIRETO: funciona mesmo com pequenas falhas de contato do chão.
+ const grounded = player.onGround ||
+                  player.y + player.h >= GROUND - 18 ||
+                  player.coyote > 0;
+
+ if(grounded){
+   player.vy = -18;
+   player.onGround = false;
+   player.coyote = 0;
+   player.jumpBuffer = 0;
+   keys.jumpPressed = false;
+   keys.jump = true;
+   jumpPulse = 14;
+   sound(420,.11,'square',.04);
+
+   for(let i=0;i<12;i++){
+     particles.push({
+       x:player.x+20,
+       y:player.y+player.h-3,
+       vx:(Math.random()-.5)*5,
+       vy:-Math.random()*4,
+       life:22,
+       color:'#d7e7ff',
+       size:3+Math.random()*3
+     });
+   }
+ }
  jumpBtn.classList.add('pressed');
 }
 jumpBtn.addEventListener('pointerdown',beginJump,{passive:false});
