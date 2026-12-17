@@ -1,14 +1,52 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#101522"><title>FragaPlay</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
-</head><body>
-<div id="app">
-<canvas id="game" aria-label="Jogo FragaPlay"></canvas>
-<div id="hud"><div class="brand">FRAGA<span>PLAY</span></div><div id="stage">FASE 1</div><div id="deaths">☠ 0</div><button id="pause" aria-label="Pausar">Ⅱ</button></div>
-<div id="menu" class="overlay"><div class="panel"><div class="logo">FRAGA<span>PLAY</span></div><p class="tag">O impossível é só o começo.</p><h1 id="menuTitle">PRONTO PARA SOFRER?</h1><p id="menuText">Pule, corra e desconfie de tudo. Nem todo chão é confiável.</p><button id="play">JOGAR</button><button id="how">COMO JOGAR</button><small>Feito para celular e computador • tela horizontal</small></div></div>
-<div id="modal" class="overlay hidden"><div class="panel"><h1 id="modalTitle">PAUSADO</h1><p id="modalText">Respire. A próxima armadilha está esperando.</p><button id="resume">CONTINUAR</button><button id="restart">REINICIAR FASE</button><button id="home">MENU</button></div></div>
-<div id="touch"><button id="left">◀</button><button id="right">▶</button><button id="jump">PULAR ⤒</button></div>
-<div id="rotate">↻<br>GIRE O CELULAR<br><small>Jogue na horizontal</small></div>
-</div><script src="game.js"></script></body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
+<title>FRAGAPLAY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameRoot">
+  <canvas id="gameCanvas"></canvas>
+  <header id="gameHud" class="hidden">
+    <div class="hudBrand"><span class="brandMark">F</span><span>FRAGA<em>PLAY</em></span></div>
+    <div class="hudCenter"><span id="levelName">FASE 01</span><div class="progressTrack"><i id="progressBar"></i></div></div>
+    <div class="hudRight"><span class="deathChip">☠ <b id="deathCount">0</b></span><button id="pauseBtn" class="iconButton">Ⅱ</button></div>
+  </header>
+  <section id="menuScreen" class="screen">
+    <div class="menuGlow"></div><div class="menuContent">
+      <div class="eyebrow"><i></i> UM DESAFIO NADA JUSTO</div>
+      <div class="wordmark">FRAGA<span>PLAY</span><b>®</b></div>
+      <div class="tagline">O IMPOSSÍVEL <strong>É SÓ O COMEÇO.</strong></div>
+      <div class="menuRule"></div>
+      <p class="menuDescription">Pule. Corra. Desconfie.<br>O cenário inteiro está tentando te derrubar.</p>
+      <div class="menuActions"><button id="playBtn" class="primaryButton">JOGAR AGORA <span>▶</span></button><button id="levelsBtn" class="secondaryButton">SELECIONAR FASE</button></div>
+      <div class="menuFoot"><span>◆ 10 FASES INSANAS</span><span>◆ ARMADILHAS SECRETAS</span><span>◆ ZERO PIEDADE</span></div>
+    </div>
+    <div class="menuCharacter"><div class="heroArt"><i class="eye e1"></i><i class="eye e2"></i><i class="mouth"></i></div><div class="heroShadow"></div><span class="heroSpark s1">✦</span><span class="heroSpark s2">✧</span></div>
+    <div class="cornerText">FRAGAPLAY STUDIOS / 2026</div>
+  </section>
+  <section id="levelScreen" class="screen hidden">
+    <div class="subPanel">
+      <div class="eyebrow">ESCOLHA SEU DESTINO</div><h1>SELECIONE A <span>FASE</span></h1>
+      <div id="levelGrid" class="levelGrid"></div>
+      <button id="levelBack" class="secondaryButton backButton">← VOLTAR AO MENU</button>
+    </div>
+  </section>
+  <section id="pauseScreen" class="screen hidden">
+    <div class="dialogPanel"><div class="eyebrow">PAUSA TÁTICA</div><h2>RESPIRA.</h2><p>As armadilhas não vão fugir.</p><button id="resumeBtn" class="primaryButton">CONTINUAR <span>▶</span></button><button id="restartBtn" class="secondaryButton">RECOMEÇAR FASE</button><button id="pauseHomeBtn" class="textButton">VOLTAR AO MENU</button></div>
+  </section>
+  <section id="resultScreen" class="screen hidden">
+    <div class="dialogPanel resultPanel"><div class="resultIcon">★</div><div class="eyebrow">VOCÊ SOBREVIVEU</div><h2 id="resultTitle">FASE CONCLUÍDA!</h2><p id="resultText">Mas não se acostume.</p><div class="resultStats"><div><b id="resultDeaths">0</b><small>MORTES</small></div><div><b id="resultStage">01/10</b><small>FASE</small></div></div><button id="nextBtn" class="primaryButton">PRÓXIMA FASE <span>▶</span></button><button id="resultHomeBtn" class="secondaryButton">MENU PRINCIPAL</button></div>
+  </section>
+  <div id="touchControls" class="hidden">
+    <div class="moveCluster"><button id="leftBtn" class="touchButton direction">◀</button><button id="rightBtn" class="touchButton direction">▶</button></div>
+    <button id="jumpBtn" class="touchButton jumpButton" aria-label="Pular">↑</button>
+  </div>
+  <div id="rotateNotice"><div class="rotatePhone">▰<span>↻</span></div><strong>GIRE SEU CELULAR</strong><small>FRAGAPLAY É JOGADO NA HORIZONTAL</small></div>
+  <div id="toast"></div>
+</div>
+<script src="game.js"></script>
+</body></html>

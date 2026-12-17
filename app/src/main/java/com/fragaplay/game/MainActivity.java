@@ -10,9 +10,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private WebView webView;
+    private WebView gameView;
 
-    private void immersive() {
+    private void enterImmersiveMode() {
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
             | View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -27,32 +27,37 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        immersive();
+        enterImmersiveMode();
 
-        webView = new WebView(this);
-        webView.setBackgroundColor(0xFF101522);
-        WebSettings settings = webView.getSettings();
+        gameView = new WebView(this);
+        gameView.setBackgroundColor(0xFF080D19);
+        WebSettings settings = gameView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        webView.setWebViewClient(new WebViewClient());
-        webView.setWebChromeClient(new WebChromeClient());
-        setContentView(webView);
-        webView.loadUrl("file:///android_asset/index.html");
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        gameView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        gameView.setWebViewClient(new WebViewClient());
+        gameView.setWebChromeClient(new WebChromeClient());
+        setContentView(gameView);
+        gameView.loadUrl("file:///android_asset/index.html");
     }
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) immersive();
+        if (hasFocus) enterImmersiveMode();
     }
 
     @Override
-    public void onBackPressed() {
-        // Keep the game immersive; Android back exits the application.
-        super.onBackPressed();
+    protected void onDestroy() {
+        if (gameView != null) {
+            gameView.loadUrl("about:blank");
+            gameView.destroy();
+            gameView = null;
+        }
+        super.onDestroy();
     }
 }
