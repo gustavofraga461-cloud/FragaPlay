@@ -10,13 +10,13 @@ let unlocked=savedUnlocked;
 const specs=[
 {name:'PRIMEIROS PASSOS',length:2600,spikes:[[500,GROUND-26,80],[880,GROUND-26,80],[1450,GROUND-26,90],[2050,GROUND-26,90]],platforms:[[650,470,150],[1120,420,140],[1720,460,150]],trap:'pop'},
 {name:'CHÃO DE MENTIRA',length:2750,spikes:[[400,GROUND-26,70],[780,GROUND-26,80],[1190,GROUND-26,90],[1750,GROUND-26,90],[2200,GROUND-26,80]],platforms:[[560,455,130],[980,420,120],[1500,450,130],[1980,410,140]],trap:'fake'},
-{name:'SALTO NO ESCURO',length:2900,spikes:[[520,GROUND-26,90],[1100,GROUND-26,90],[1780,GROUND-26,100],[2320,GROUND-26,90]],platforms:[[700,475,130],[990,410,120],[1320,350,120],[1650,410,120],[2040,450,130]],trap:'vanish'},
+{name:'SALTO NO ESCURO',length:2900,spikes:[[520,GROUND-26,90],[1100,GROUND-26,90],[1780,GROUND-26,100],[2320,GROUND-26,90]],platforms:[[700,475,130],[990,410,120],[1320,350,120],[1650,410,120],[2040,450,130]],trap:'vanish',invert:true},
 {name:'PAREDE DE SURPRESAS',length:3000,spikes:[[450,GROUND-26,80],[850,GROUND-26,80],[1380,GROUND-26,90],[1880,GROUND-26,90],[2450,GROUND-26,90]],platforms:[[620,460,140],[1100,410,130],[1600,450,140],[2150,420,140]],trap:'wall'},
 {name:'PLATAFORMA INSTÁVEL',length:3150,spikes:[[500,GROUND-26,90],[950,GROUND-26,90],[1450,GROUND-26,90],[1950,GROUND-26,90],[2550,GROUND-26,100]],platforms:[[680,460,130],[1200,410,130],[1700,440,130],[2250,390,130]],trap:'moving'},
-{name:'NÃO OLHE PARA CIMA',length:3200,spikes:[[430,GROUND-26,80],[900,GROUND-26,90],[1400,GROUND-26,90],[2000,GROUND-26,100],[2600,GROUND-26,90]],platforms:[[650,450,130],[1120,420,140],[1750,430,130],[2300,400,130]],trap:'ceiling'},
+{name:'NÃO OLHE PARA CIMA',length:3200,spikes:[[430,GROUND-26,80],[900,GROUND-26,90],[1400,GROUND-26,90],[2000,GROUND-26,100],[2600,GROUND-26,90]],platforms:[[650,450,130],[1120,420,140],[1750,430,130],[2300,400,130]],trap:'ceiling',invert:true},
 {name:'CAMINHO ERRADO',length:3350,spikes:[[480,GROUND-26,90],[920,GROUND-26,90],[1450,GROUND-26,100],[1980,GROUND-26,100],[2500,GROUND-26,90],[2920,GROUND-26,90]],platforms:[[700,450,130],[1180,400,130],[1660,450,130],[2180,400,130],[2700,440,130]],trap:'fakegoal'},
 {name:'A TORRE CAI',length:3450,spikes:[[500,GROUND-26,90],[1000,GROUND-26,90],[1540,GROUND-26,100],[2100,GROUND-26,100],[2700,GROUND-26,100]],platforms:[[700,450,140],[1250,390,140],[1800,430,140],[2350,380,140],[2850,430,140]],trap:'crusher'},
-{name:'ÚLTIMA CHANCE',length:3600,spikes:[[420,GROUND-26,80],[850,GROUND-26,90],[1300,GROUND-26,90],[1800,GROUND-26,100],[2300,GROUND-26,100],[2850,GROUND-26,100]],platforms:[[620,460,130],[1050,410,130],[1530,370,130],[2050,430,130],[2550,390,130],[3100,430,130]],trap:'combo'},
+{name:'ÚLTIMA CHANCE',length:3600,spikes:[[420,GROUND-26,80],[850,GROUND-26,90],[1300,GROUND-26,90],[1800,GROUND-26,100],[2300,GROUND-26,100],[2850,GROUND-26,100]],platforms:[[620,460,130],[1050,410,130],[1530,370,130],[2050,430,130],[2550,390,130],[3100,430,130]],trap:'combo',invert:true},
 {name:'FRAGA FINAL',length:3900,spikes:[[480,GROUND-26,90],[920,GROUND-26,90],[1400,GROUND-26,100],[1900,GROUND-26,100],[2450,GROUND-26,100],[3000,GROUND-26,110],[3500,GROUND-26,100]],platforms:[[700,460,130],[1150,410,130],[1650,360,130],[2150,420,130],[2700,380,130],[3250,430,130]],trap:'finale'}
 ];
 function resize(){
@@ -33,9 +33,9 @@ addEventListener('resize',resize);resize();
 function sound(freq=440,duration=.07,type='square',vol=.035){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');toastTimer=85}
 function setScreen(name){['menuScreen','levelScreen','pauseScreen','resultScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==name));$('gameHud').classList.toggle('hidden',name!=='game');$('touchControls').classList.toggle('hidden',name!=='game')}
-function loadStage(n){stage=n;const s=specs[n];world={length:s.length,platforms:s.platforms.map((p,i)=>({x:p[0],y:p[1],w:p[2],h:22,type:'stone',id:i})),spikes:s.spikes.map(p=>({x:p[0],y:p[1],w:p[2],h:26,active:true})),trap:s.trap,triggered:false,trapObjects:[],exit:{x:s.length-130,y:GROUND-104,w:62,h:104},checkpoint:{x:Math.floor(s.length*.52),active:false},fakeFloor:null,moving:null,crusher:null,saw:null,laser:null};
+function loadStage(n){stage=n;const s=specs[n];const startX=[75,110,145,90,175,120,80,160,105,190][n];world={invertControls:!!s.invert,length:s.length,platforms:s.platforms.map((p,i)=>({x:p[0],y:p[1],w:p[2],h:22,type:'stone',id:i})),spikes:s.spikes.map(p=>({x:p[0],y:p[1],w:p[2],h:26,active:true})),trap:s.trap,triggered:false,trapObjects:[],exit:{x:s.length-130,y:GROUND-104,w:62,h:104},checkpoint:{x:Math.floor(s.length*.52),active:false},fakeFloor:null,moving:null,crusher:null,saw:null,laser:null};
  if(n===2||n===8||n===9)world.saw={x:980,y:GROUND-125,w:50,h:50,origin:980,range:150};
- if(n===5||n===7||n===9)world.laser={x:1250,y:GROUND-145,w:145,h:7,active:false};player={x:75,y:GROUND-66,w:40,h:58,vx:0,vy:0,onGround:false,dead:false,spawnX:75,spawnY:GROUND-66,face:1,anim:0,coyote:0,jumpBuffer:0};camera=0;particles=[];frame=0;$('levelName').textContent=`FASE ${String(n+1).padStart(2,'0')}  /  ${s.name}`;$('deathCount').textContent=deaths;$('progressBar').style.width='0%';state='game';setScreen('game');}
+ if(n===5||n===7||n===9)world.laser={x:1250,y:GROUND-145,w:145,h:7,active:false};player={x:startX,y:GROUND-66,w:40,h:58,vx:0,vy:0,onGround:false,dead:false,spawnX:startX,spawnY:GROUND-66,face:1,anim:0,coyote:0,jumpBuffer:0};camera=0;particles=[];frame=0;$('levelName').textContent=`FASE ${String(n+1).padStart(2,'0')}  /  ${s.name}`;$('deathCount').textContent=deaths;$('progressBar').style.width='0%';state='game';setScreen('game');}
 function startGame(n=0){deaths=0;loadStage(n);sound(520,.12,'triangle')}
 function die(){
  if(player.dead||state!=='game')return;
@@ -141,7 +141,7 @@ function update(){
  }
  player.anim++;
  // Direction can change instantly in the air; gradual acceleration avoids harsh snapping.
- const target=(keys.right?1:0)-(keys.left?1:0);
+ const rawTarget=(keys.right?1:0)-(keys.left?1:0);const target=world.invertControls?-rawTarget:rawTarget;
  const accel=player.onGround?.95:.58;
  if(target)player.vx+=(target*5.7-player.vx)*accel;
  else player.vx*=player.onGround?.72:.96;
@@ -150,13 +150,13 @@ function update(){
  // Buffered, edge-triggered jump with coyote time. A tap is never lost between frames.
  if(keys.jumpPressed){player.jumpBuffer=12;keys.jumpPressed=false;}
  if(player.jumpBuffer>0)player.jumpBuffer--;
- if(player.onGround)player.coyote=10;else player.coyote=Math.max(0,player.coyote-1);
- if(player.jumpBuffer>0&&player.coyote>0){
-   player.vy=-16.8;player.onGround=false;player.coyote=0;player.jumpBuffer=0;
+ player.coyote=0;
+ if(player.jumpBuffer>0&&player.onGround){
+   player.vy=-13.2;player.onGround=false;player.coyote=0;player.jumpBuffer=0;
    player.jumpAnim=1;jumpPulse=12;sound(420,.11,'square',.03);
    for(let i=0;i<10;i++)particles.push({x:player.x+20,y:player.y+player.h-3,vx:(Math.random()-.5)*4,vy:Math.random()*-3,life:18,color:'#d7e7ff',size:2+Math.random()*3});
  }
- if(keys.jump&&player.vy< -5)player.vy-=.18; // variable-height jump while held
+ // Altura fixa: não aumenta o salto enquanto o botão fica pressionado.
  player.vy=Math.min(17,player.vy+GRAVITY);
  const oldBottom=player.y+player.h,oldY=player.y;
  player.x=Math.max(0,Math.min(world.length-player.w,player.x+player.vx));player.y+=player.vy;player.onGround=false;
@@ -232,15 +232,8 @@ const jumpBtn=$('jumpBtn');
 function beginJump(e){
  if(e)e.preventDefault();
  if(state!=='game'||!player||player.dead)return;
- player.vy=-19;
- player.onGround=false;
- player.coyote=0;
- player.jumpBuffer=0;
+ if(!keys.jump&&player.onGround)keys.jumpPressed=true;
  keys.jump=true;
- keys.jumpPressed=false;
- jumpPulse=16;
- sound(520,.12,'square',.05);
- toast('PULO ACIONADO!');
  jumpBtn.classList.add('pressed');
 }
 jumpBtn.addEventListener('pointerdown',beginJump,{passive:false});
@@ -249,7 +242,7 @@ jumpBtn.addEventListener('touchstart',e=>{beginJump(e);},{passive:false});
 function releaseJump(e){keys.jump=false;jumpBtn.classList.remove('pressed')}
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>jumpBtn.addEventListener(ev,releaseJump));
 ['touchend','touchcancel'].forEach(ev=>jumpBtn.addEventListener(ev,releaseJump,{passive:true}));
-addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true;if([' ','ArrowUp','w','W'].includes(e.key)){if(!keys.jump){keys.jumpPressed=true;if(player)player.jumpBuffer=18;}keys.jump=true;e.preventDefault()}if(e.key==='Escape'&&state==='game')$('pauseBtn').click()});
+addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true;if([' ','ArrowUp','w','W'].includes(e.key)){if(!keys.jump&&player&&player.onGround)keys.jumpPressed=true;keys.jump=true;e.preventDefault()}if(e.key==='Escape'&&state==='game')$('pauseBtn').click()});
 addEventListener('keyup',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false;if([' ','ArrowUp','w','W'].includes(e.key))keys.jump=false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 showMenu();loop();
