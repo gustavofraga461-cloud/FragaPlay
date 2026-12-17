@@ -86,3 +86,11 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
  .moveCluster{height:58px;width:126px;bottom:8px}
  .jumpButton{width:62px;height:62px;right:12px;bottom:8px}
 }
+
+
+/* FIX DEFINITIVO: habilita toque no botao de pulo */
+#touchControls .jumpButton {
+  pointer-events: auto !important;
+  touch-action: none !important;
+  z-index: 10;
+}
