@@ -233,33 +233,32 @@ function beginJump(e){
  if(e) e.preventDefault();
  if(state!=='game'||!player||player.dead)return;
 
- // PULO DIRETO: funciona mesmo com pequenas falhas de contato do chão.
- const grounded = player.onGround ||
-                  player.y + player.h >= GROUND - 18 ||
-                  player.coyote > 0;
+ // TESTE DEFINITIVO: impulso sem trava de contato com o solo.
+ player.vy = -20;
+ player.onGround = false;
+ player.coyote = 0;
+ player.jumpBuffer = 0;
+ player.jumpAnim = 1;
+ keys.jump = true;
+ keys.jumpPressed = false;
+ jumpPulse = 16;
 
- if(grounded){
-   player.vy = -18;
-   player.onGround = false;
-   player.coyote = 0;
-   player.jumpBuffer = 0;
-   keys.jumpPressed = false;
-   keys.jump = true;
-   jumpPulse = 14;
-   sound(420,.11,'square',.04);
+ sound(520,.12,'square',.05);
+ toast('PULO ACIONADO!');
 
-   for(let i=0;i<12;i++){
-     particles.push({
-       x:player.x+20,
-       y:player.y+player.h-3,
-       vx:(Math.random()-.5)*5,
-       vy:-Math.random()*4,
-       life:22,
-       color:'#d7e7ff',
-       size:3+Math.random()*3
-     });
-   }
+ for(let i=0;i<14;i++){
+   particles.push({
+     x:player.x+20,
+     y:player.y+player.h-3,
+     vx:(Math.random()-.5)*5,
+     vy:-Math.random()*5,
+     life:24,
+     color:'#d7e7ff',
+     size:3+Math.random()*3
+   });
  }
+ jumpBtn.classList.add('pressed');
+}
  jumpBtn.classList.add('pressed');
 }
 jumpBtn.addEventListener('pointerdown',beginJump,{passive:false});
