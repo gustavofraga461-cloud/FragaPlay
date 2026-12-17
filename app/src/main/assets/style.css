@@ -2,7 +2,8 @@
 :root{--gold:#ffc83d;--gold2:#ffdf76;--ink:#080d19;--panel:#111b30;--muted:#9caec9;--white:#f7f8fb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b14;color:var(--white);font-family:Inter,Arial,sans-serif;touch-action:none;user-select:none}
-#gameRoot{position:fixed;inset:0;overflow:hidden;background:#0b1425}
+#gameRoot{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;background:#0b1425;}
+html,body{min-width:0;min-height:0;overscroll-behavior:none}
 #gameCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hidden{display:none!important}
 .screen{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 65% 45%,#1d3455b8 0%,#0b1425ed 72%);overflow:auto}
@@ -47,10 +48,10 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 .deathChip b{color:#fff;margin-left:4px}
 .iconButton{width:36px;height:36px;border-radius:9px;border:1px solid #ffffff40;background:#13223a;color:#fff;font-size:18px}
 #touchControls{position:absolute;z-index:4;inset:0;pointer-events:none}
-.moveCluster{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:12px;pointer-events:auto}
+.moveCluster{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:7px;padding:5px;border-radius:22px;background:#0a1427aa;pointer-events:auto;touch-action:none;width:clamp(122px,18vw,172px);height:clamp(64px,11vh,86px);align-items:center;justify-content:center;}
 .touchButton{display:grid;place-items:center;border:1px solid #ffffff70;color:white;box-shadow:0 5px 0 #02071380,0 6px 20px #0005;backdrop-filter:blur(5px);font-weight:900;touch-action:none;user-select:none}
-.direction{width:clamp(54px,8vw,78px);height:clamp(54px,8vw,78px);border-radius:18px;background:#1a2c49d9;font-size:clamp(21px,3vw,30px)}
-.jumpButton{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:clamp(74px,10vw,104px);height:clamp(74px,10vw,104px);border-radius:50%;background:linear-gradient(145deg,#ffdf72,#ffb922);border:3px solid #fff1bb;color:#19243a;font-size:clamp(34px,5vw,48px);box-shadow:0 6px 0 #a76d18,0 8px 25px #0006}
+.direction{width:50%;height:100%;border-radius:15px;background:#1a2c49d9;font-size:clamp(21px,3vw,30px);pointer-events:none;}
+.jumpButton{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:clamp(70px,11vh,94px);height:clamp(70px,11vh,94px);border-radius:50%;background:linear-gradient(145deg,#ffdf72,#ffb922);border:3px solid #fff1bb;color:#19243a;font-size:clamp(34px,5vw,48px);box-shadow:0 6px 0 #a76d18,0 8px 25px #0006}
 .touchButton.pressed{filter:brightness(1.3);transform:translateY(3px);box-shadow:0 2px 0 #02071380}
 .dialogPanel,.subPanel{position:relative;width:min(90vw,520px);padding:clamp(22px,4vw,42px);background:linear-gradient(145deg,#1b2b46f5,#0c1729f8);border:1px solid #7186a7;border-radius:18px;box-shadow:0 25px 90px #000b;text-align:center}
 .dialogPanel h2,.subPanel h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(38px,6vw,66px);line-height:.95;margin:12px 0;color:#fff;letter-spacing:.02em}
@@ -73,3 +74,15 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 @media(orientation:portrait) and (max-width:900px){#rotateNotice{display:grid}#menuScreen,#gameHud,#touchControls{visibility:hidden}}
 @media(max-height:420px){.menuContent{width:62%}.wordmark{font-size:clamp(48px,9vw,82px)}.menuRule{margin:12px 0}.menuDescription{margin-bottom:12px}.menuFoot{margin-top:15px}.primaryButton,.secondaryButton{min-height:40px}.dialogPanel{padding:16px}.dialogPanel h2{font-size:38px}}
 @media(min-width:900px){#touchControls{opacity:.82}}
+
+/* Touch feedback and compact layouts for short landscape phone screens. */
+.moveCluster.leftActive .direction:first-child{background:#334d70;transform:translateY(2px)}
+.moveCluster.rightActive .direction:last-child{background:#334d70;transform:translateY(2px)}
+.jumpButton{transition:transform .08s ease,filter .08s ease}
+.jumpButton.pressed{transform:scale(.92);filter:brightness(1.18)}
+@media (max-height:380px){
+ #gameHud{height:44px;padding:5px 12px}
+ .brandMark{width:22px;height:22px;font-size:16px}
+ .moveCluster{height:58px;width:126px;bottom:8px}
+ .jumpButton{width:62px;height:62px;right:12px;bottom:8px}
+}
