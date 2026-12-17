@@ -230,35 +230,17 @@ function clearMove(e){if(movePointer===null||(e&&e.pointerId!==movePointer))retu
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>movePad.addEventListener(ev,clearMove));
 const jumpBtn=$('jumpBtn');
 function beginJump(e){
- if(e) e.preventDefault();
+ if(e)e.preventDefault();
  if(state!=='game'||!player||player.dead)return;
-
- // TESTE DEFINITIVO: impulso sem trava de contato com o solo.
- player.vy = -20;
- player.onGround = false;
- player.coyote = 0;
- player.jumpBuffer = 0;
- player.jumpAnim = 1;
- keys.jump = true;
- keys.jumpPressed = false;
- jumpPulse = 16;
-
+ player.vy=-19;
+ player.onGround=false;
+ player.coyote=0;
+ player.jumpBuffer=0;
+ keys.jump=true;
+ keys.jumpPressed=false;
+ jumpPulse=16;
  sound(520,.12,'square',.05);
  toast('PULO ACIONADO!');
-
- for(let i=0;i<14;i++){
-   particles.push({
-     x:player.x+20,
-     y:player.y+player.h-3,
-     vx:(Math.random()-.5)*5,
-     vy:-Math.random()*5,
-     life:24,
-     color:'#d7e7ff',
-     size:3+Math.random()*3
-   });
- }
- jumpBtn.classList.add('pressed');
-}
  jumpBtn.classList.add('pressed');
 }
 jumpBtn.addEventListener('pointerdown',beginJump,{passive:false});
