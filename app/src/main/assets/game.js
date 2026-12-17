@@ -162,7 +162,7 @@ function update(){
  player.x=Math.max(0,Math.min(world.length-player.w,player.x+player.vx));player.y+=player.vy;player.onGround=false;
  const solids=[{x:0,y:GROUND,w:world.length,h:160},...world.platforms.filter(p=>!p.vanishAt||frame<p.vanishAt)];
  solids.forEach(p=>{
-   if(player.vy>=0&&player.x+player.w>p.x&&player.x<p.x+p.w&&oldBottom<=p.y+15&&player.y+player.h>=p.y){
+   if(player.vy>=0&&player.x+player.w>p.x&&player.x<p.x+p.w&&oldBottom<=p.y+18&&player.y+player.h>=p.y-1){
      player.y=p.y-player.h;player.vy=0;player.onGround=true;
    }
  });
@@ -229,13 +229,19 @@ movePad.addEventListener('pointermove',e=>{if(e.pointerId===movePointer){e.preve
 function clearMove(e){if(movePointer===null||(e&&e.pointerId!==movePointer))return;movePointer=null;keys.left=false;keys.right=false;movePad.classList.remove('leftActive','rightActive')}
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>movePad.addEventListener(ev,clearMove));
 const jumpBtn=$('jumpBtn');
-jumpBtn.addEventListener('pointerdown',e=>{
- e.preventDefault();keys.jump=true;keys.jumpPressed=true;jumpBtn.classList.add('pressed');
- try{jumpBtn.setPointerCapture(e.pointerId)}catch(_){}
-});
+function beginJump(e){
+ if(e){e.preventDefault();if(e.pointerId!==undefined){try{jumpBtn.setPointerCapture(e.pointerId)}catch(_){}}}
+ if(state!=='game'||!player||player.dead)return;
+ keys.jump=true;keys.jumpPressed=true;player.jumpBuffer=18;
+ jumpBtn.classList.add('pressed');
+}
+jumpBtn.addEventListener('pointerdown',beginJump,{passive:false});
+// Touch fallback for Android WebViews/devices that deliver touch but miss pointer events.
+jumpBtn.addEventListener('touchstart',e=>{beginJump(e);},{passive:false});
 function releaseJump(e){keys.jump=false;jumpBtn.classList.remove('pressed')}
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>jumpBtn.addEventListener(ev,releaseJump));
-addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true;if([' ','ArrowUp','w','W'].includes(e.key)){if(!keys.jump)keys.jumpPressed=true;keys.jump=true;e.preventDefault()}if(e.key==='Escape'&&state==='game')$('pauseBtn').click()});
+['touchend','touchcancel'].forEach(ev=>jumpBtn.addEventListener(ev,releaseJump,{passive:true}));
+addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true;if([' ','ArrowUp','w','W'].includes(e.key)){if(!keys.jump){keys.jumpPressed=true;if(player)player.jumpBuffer=18;}keys.jump=true;e.preventDefault()}if(e.key==='Escape'&&state==='game')$('pauseBtn').click()});
 addEventListener('keyup',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false;if([' ','ArrowUp','w','W'].includes(e.key))keys.jump=false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 showMenu();loop();
