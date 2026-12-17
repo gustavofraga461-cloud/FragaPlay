@@ -1,30 +1,29 @@
-# FragaPlay
+# FragaPlay — Aplicativo Android
 
-Jogo de plataforma 2D em HTML5 Canvas, sem dependências e pronto para GitHub Pages.
+Este repositório gera um **APK Android instalável**, não uma publicação GitHub Pages.
 
-## Rodar localmente
-Abra `index.html` no navegador ou sirva a pasta com qualquer servidor estático.
+## Como gerar o APK
+1. Envie estes arquivos para a branch `main` do repositório.
+2. Abra a aba **Actions** no GitHub.
+3. Entre em **Build FragaPlay Android APK**.
+4. Aguarde o workflow terminar com sucesso.
+5. Na execução concluída, baixe o artefato `FragaPlay-Android-APK`.
+6. Extraia o ZIP do artefato e instale `app-debug.apk` no Android.
 
-## Publicar com GitHub Actions pelo Termux
-1. Crie um repositório vazio no GitHub chamado `FragaPlay`.
-2. No Termux, entre na pasta extraída do ZIP:
-   ```sh
-   pkg update && pkg install git
-   cd FragaPlay
-   git init
-   git add .
-   git commit -m "Primeira versão do FragaPlay"
-   git branch -M main
-   git remote add origin https://github.com/SEU_USUARIO/FragaPlay.git
-   git push -u origin main
-   ```
-3. No GitHub, abra **Settings > Pages** e em **Build and deployment** selecione **GitHub Actions**.
-4. O workflow `.github/workflows/deploy.yml` publica o jogo automaticamente a cada push na branch `main`.
-5. O endereço será `https://SEU_USUARIO.github.io/FragaPlay/`.
+Se o Android bloquear a instalação, autorize a instalação de apps dessa origem nas configurações do aparelho.
 
-## Controles
-- Celular: use os botões na tela (horizontal).
-- PC: setas ou A/D para mover; Espaço, W ou seta para cima para pular.
-- Botão II pausa o jogo.
+## Características
+- Aplicativo Android nativo como contêiner WebView local.
+- Jogo incluído dentro do APK; não precisa de internet para jogar.
+- Orientação horizontal forçada.
+- Tela cheia imersiva.
+- Mantém a tela ligada durante o jogo.
+- Controles por toque e teclado.
 
-O projeto é estático: não precisa de Node, servidor, API ou banco de dados.
+## Identificação
+- Nome: FragaPlay
+- Application ID: `com.fragaplay.game`
+- Versão: 1.0
+- APK gerado: `app/build/outputs/apk/debug/app-debug.apk`
+
+O APK de debug é adequado para testes e instalação direta. Para publicar na Play Store, será necessário configurar assinatura de release.

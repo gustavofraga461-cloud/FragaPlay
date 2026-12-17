@@ -1,0 +1,10 @@
+{
+  "name": "FragaPlay",
+  "short_name": "FragaPlay",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#101522",
+  "theme_color": "#101522",
+  "icons": []
+}
